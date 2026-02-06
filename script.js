@@ -42,18 +42,36 @@ document.addEventListener('DOMContentLoaded', () => {
     // Form Submission - Firebase Integration
     form.addEventListener('submit', async (e) => {
         e.preventDefault();
+        console.log('🚀 FORM SUBMIT - Botão clicado!');
+
         const submitBtn = form.querySelector('.btn-success');
         const originalBtnContent = submitBtn.innerHTML;
         submitBtn.disabled = true;
         submitBtn.innerHTML = 'Enviando... <span class="material-icons-round">hourglass_empty</span>';
 
         try {
+            // Verificar se Firebase está disponível
+            console.log('🔥 Verificando Firebase...');
+            if (typeof firebase === 'undefined') {
+                throw new Error('Firebase SDK não carregado!');
+            }
+            console.log('✅ Firebase SDK OK');
+
+            if (typeof db === 'undefined') {
+                throw new Error('Firestore (db) não inicializado!');
+            }
+            console.log('✅ Firestore (db) OK');
+
             const formData = getFormData();
+            console.log('📋 Dados do formulário:', formData);
+
             formData.dataCriacao = new Date().toISOString();
             formData.status = 'pendente';
             formData.id = Date.now().toString();
 
-            await db.collection('solicitacoes').add(formData);
+            console.log('📤 Enviando para Firestore...');
+            const docRef = await db.collection('solicitacoes').add(formData);
+            console.log('✅ Documento salvo com ID:', docRef.id);
 
             showSuccessMessage();
             form.reset();
@@ -61,8 +79,10 @@ document.addEventListener('DOMContentLoaded', () => {
             updateFormSteps();
             updateProgress();
         } catch (error) {
-            console.error('Erro ao enviar:', error);
-            showErrorMessage('Erro ao enviar solicitação. Verifique sua conexão e tente novamente.');
+            console.error('❌ ERRO ao enviar:', error);
+            console.error('❌ Mensagem:', error.message);
+            console.error('❌ Stack:', error.stack);
+            showErrorMessage('Erro ao enviar solicitação. Verifique sua conexão e tente novamente. Erro: ' + error.message);
         } finally {
             submitBtn.disabled = false;
             submitBtn.innerHTML = originalBtnContent;
