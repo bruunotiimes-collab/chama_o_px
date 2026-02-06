@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Admin - Chama o PX!</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="admin-container">
+        <!-- Header -->
+        <header class="admin-header">
+            <div class="header-left">
+                <span class="material-icons-round logo-icon">local_shipping</span>
+                <div class="header-title">
+                    <h1>Chama o PX!</h1>
+                    <span class="admin-badge">PAINEL ADMIN</span>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="user-info">
+                    <span class="material-icons-round">account_circle</span>
+                    <span id="adminUserName">Admin</span>
+                </div>
+                <button class="btn btn-secondary btn-logout" id="logoutBtn">
+                    <span class="material-icons-round">logout</span>
+                    Sair
+                </button>
+            </div>
+        </header>
+
+        <!-- Stats Cards -->
+        <section class="stats-section">
+            <div class="stat-card">
+                <span class="material-icons-round stat-icon total">assignment</span>
+                <div class="stat-info">
+                    <span class="stat-number" id="totalCount">0</span>
+                    <span class="stat-label">Total</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <span class="material-icons-round stat-icon pending">hourglass_empty</span>
+                <div class="stat-info">
+                    <span class="stat-number" id="pendingCount">0</span>
+                    <span class="stat-label">Pendentes</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <span class="material-icons-round stat-icon approved">check_circle</span>
+                <div class="stat-info">
+                    <span class="stat-number" id="approvedCount">0</span>
+                    <span class="stat-label">Aprovadas</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <span class="material-icons-round stat-icon completed">verified</span>
+                <div class="stat-info">
+                    <span class="stat-number" id="completedCount">0</span>
+                    <span class="stat-label">Concluídas</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Filters -->
+        <section class="filters-section">
+            <div class="filter-group">
+                <div class="select-wrapper filter-select">
+                    <span class="material-icons-round input-icon">filter_list</span>
+                    <select id="statusFilter">
+                        <option value="todos">Todos os Status</option>
+                        <option value="pendente">Pendentes</option>
+                        <option value="aprovada">Aprovadas</option>
+                        <option value="concluida">Concluídas</option>
+                    </select>
+                </div>
+                <div class="input-wrapper search-wrapper">
+                    <span class="material-icons-round input-icon">search</span>
+                    <input type="text" id="searchInput" placeholder="Buscar por solicitante, destino...">
+                </div>
+            </div>
+            <button class="btn btn-primary" id="refreshBtn">
+                <span class="material-icons-round">refresh</span>
+                Atualizar
+            </button>
+        </section>
+
+        <!-- Requests List -->
+        <section class="requests-section">
+            <div class="section-header">
+                <h2><span class="material-icons-round">list_alt</span> Solicitações</h2>
+                <span class="requests-count" id="requestsCount">0 registros</span>
+            </div>
+
+            <div class="requests-list" id="requestsList">
+                <!-- Loading State -->
+                <div class="loading-state" id="loadingState">
+                    <span class="material-icons-round spinning">sync</span>
+                    <p>Carregando solicitações...</p>
+                </div>
+
+                <!-- Empty State -->
+                <div class="empty-state" id="emptyState" style="display: none;">
+                    <span class="material-icons-round">inbox</span>
+                    <h3>Nenhuma solicitação encontrada</h3>
+                    <p>As solicitações enviadas pelos gestores aparecerão aqui.</p>
+                </div>
+
+                <!-- Requests will be rendered here by JavaScript -->
+            </div>
+        </section>
+    </div>
+
+    <!-- Request Detail Modal -->
+    <div class="detail-modal" id="detailModal" style="display: none;">
+        <div class="modal-content detail-content">
+            <button class="modal-close" id="closeModal">
+                <span class="material-icons-round">close</span>
+            </button>
+            <div id="modalBody">
+                <!-- Content will be injected by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="admin.js"></script>
+</body>
+
+</html>

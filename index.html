@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chama o PX! - Solicitação de Motorista/Ajudante</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="main-container">
+        <!-- Header -->
+        <header class="form-header">
+            <div class="logo-area">
+                <span class="material-icons-round logo-icon">local_shipping</span>
+                <h1>Chama o PX!</h1>
+            </div>
+            <p class="form-description">
+                Agilize sua operação solicitando um motorista/ajudante de forma prática e centralizada.
+            </p>
+            <div class="info-badges">
+                <div class="badge">
+                    <span class="material-icons-round">schedule</span>
+                    <span>Min. 48h antecedência</span>
+                </div>
+                <div class="badge">
+                    <span class="material-icons-round">event</span>
+                    <span>Contratos até 15 dias</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Stepper -->
+        <div class="stepper-container">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="steps">
+                <div class="step active" data-step="1">
+                    <div class="step-circle">1</div>
+                    <span class="step-label">Contato</span>
+                </div>
+                <div class="step" data-step="2">
+                    <div class="step-circle">2</div>
+                    <span class="step-label">Motorista</span>
+                </div>
+                <div class="step" data-step="3">
+                    <div class="step-circle">3</div>
+                    <span class="step-label">Veículo</span>
+                </div>
+                <div class="step" data-step="4">
+                    <div class="step-circle">4</div>
+                    <span class="step-label">Destino</span>
+                </div>
+                <div class="step" data-step="5">
+                    <div class="step-circle">5</div>
+                    <span class="step-label">Revisão</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Form -->
+        <form id="pxForm" class="glass-form">
+            <!-- Step 1: Informações de Contato -->
+            <div class="form-step active" id="step1">
+                <h2>Informações de Contato</h2>
+                <div class="input-group">
+                    <label for="email">E-mail Corporativo <span class="required">*</span></label>
+                    <div class="input-wrapper">
+                        <span class="material-icons-round input-icon">email</span>
+                        <input type="email" id="email" name="email" placeholder="seu.email@grupolos.com.br" required>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label for="solicitante">Nome do Solicitante <span class="required">*</span></label>
+                    <div class="input-wrapper">
+                        <span class="material-icons-round input-icon">person</span>
+                        <input type="text" id="solicitante" name="solicitante" placeholder="Nome completo" required>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label for="telefone">Telefone / WhatsApp <span class="required">*</span></label>
+                    <div class="input-wrapper">
+                        <span class="material-icons-round input-icon">phone</span>
+                        <input type="tel" id="telefone" name="telefone" placeholder="(00) 00000-0000" required>
+                    </div>
+                </div>
+                <div class="form-actions right">
+                    <button type="button" class="btn btn-primary next-btn">
+                        Próximo <span class="material-icons-round">arrow_forward</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Step 2: Dados do Motorista/Ajudante -->
+            <div class="form-step" id="step2">
+                <h2>Dados do Profissional</h2>
+                <div class="input-group">
+                    <label for="tipo_servico">Tipo de Serviço <span class="required">*</span></label>
+                    <div class="select-wrapper">
+                        <span class="material-icons-round input-icon">work</span>
+                        <select id="tipo_servico" name="tipo_servico" required>
+                            <option value="" disabled selected>Selecione</option>
+                            <option value="motorista">Motorista</option>
+                            <option value="ajudante">Ajudante</option>
+                            <option value="ambos">Ambos</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label for="categoria_cnh">Categoria CNH Necessária</label>
+                    <div class="select-wrapper">
+                        <span class="material-icons-round input-icon">drive_eta</span>
+                        <select id="categoria_cnh" name="categoria_cnh">
+                            <option value="" disabled selected>Selecione (se aplicável)</option>
+                            <option value="B">B</option>
+                            <option value="C">C</option>
+                            <option value="D">D</option>
+                            <option value="E">E</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label for="observacoes_prof">Observações sobre o Perfil</label>
+                    <div class="input-wrapper textarea-wrapper">
+                        <textarea id="observacoes_prof" name="observacoes_prof" rows="3"
+                            placeholder="Ex: Necessário curso MOPP, experiência com munk..."></textarea>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary prev-btn">
+                        <span class="material-icons-round">arrow_back</span> Voltar
+                    </button>
+                    <button type="button" class="btn btn-primary next-btn">
+                        Próximo <span class="material-icons-round">arrow_forward</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Step 3: Dados do Veículo -->
+            <div class="form-step" id="step3">
+                <h2>Dados do Veículo</h2>
+                <div class="input-group">
+                    <label for="tipo_veiculo">Tipo de Veículo <span class="required">*</span></label>
+                    <div class="select-wrapper">
+                        <span class="material-icons-round input-icon">local_shipping</span>
+                        <select id="tipo_veiculo" name="tipo_veiculo" required>
+                            <option value="" disabled selected>Selecione</option>
+                            <option value="veiculo_leve">Veículo Leve (Fiorino/Van)</option>
+                            <option value="caminhao_toco">Caminhão Toco</option>
+                            <option value="caminhao_truck">Caminhão Truck</option>
+                            <option value="carreta">Carreta</option>
+                            <option value="outro">Outro (Especificar)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label for="placa">Placa do Veículo (se houver)</label>
+                    <div class="input-wrapper">
+                        <span class="material-icons-round input-icon">abc</span>
+                        <input type="text" id="placa" name="placa" placeholder="ABC-1234">
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label for="frota">Número da Frota</label>
+                    <div class="input-wrapper">
+                        <span class="material-icons-round input-icon">numbers</span>
+                        <input type="text" id="frota" name="frota" placeholder="Ex: 1050">
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary prev-btn">
+                        <span class="material-icons-round">arrow_back</span> Voltar
+                    </button>
+                    <button type="button" class="btn btn-primary next-btn">
+                        Próximo <span class="material-icons-round">arrow_forward</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Step 4: Destino e Data -->
+            <div class="form-step" id="step4">
+                <h2>Detalhes da Viagem</h2>
+                <div class="row">
+                    <div class="col">
+                        <div class="input-group">
+                            <label for="origem">Origem <span class="required">*</span></label>
+                            <div class="input-wrapper">
+                                <span class="material-icons-round input-icon">flag</span>
+                                <input type="text" id="origem" name="origem" placeholder="Cidade/Estado" required>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="input-group">
+                            <label for="destino">Destino <span class="required">*</span></label>
+                            <div class="input-wrapper">
+                                <span class="material-icons-round input-icon">place</span>
+                                <input type="text" id="destino" name="destino" placeholder="Cidade/Estado" required>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col">
+                        <div class="input-group">
+                            <label for="data_inicio">Data de Início <span class="required">*</span></label>
+                            <div class="input-wrapper">
+                                <span class="material-icons-round input-icon">calendar_today</span>
+                                <input type="date" id="data_inicio" name="data_inicio" required>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="input-group">
+                            <label for="horario">Horário de Apresentação</label>
+                            <div class="input-wrapper">
+                                <span class="material-icons-round input-icon">schedule</span>
+                                <input type="time" id="horario" name="horario">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label for="duracao_estimada">Duração Estimada (Dias)</label>
+                    <div class="input-wrapper">
+                        <span class="material-icons-round input-icon">timelapse</span>
+                        <input type="number" id="duracao_estimada" name="duracao_estimada" min="1" max="15"
+                            placeholder="Máx. 15 dias">
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary prev-btn">
+                        <span class="material-icons-round">arrow_back</span> Voltar
+                    </button>
+                    <button type="button" class="btn btn-primary next-btn">
+                        Próximo <span class="material-icons-round">arrow_forward</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Step 5: Revisão -->
+            <div class="form-step" id="step5">
+                <h2>Revisão e Envio</h2>
+                <p class="review-text">Por favor, confira os dados antes de enviar a solicitação.</p>
+
+                <div class="review-card">
+                    <h3><span class="material-icons-round">person</span> Contato</h3>
+                    <p><strong>Solicitante:</strong> <span id="review-solicitante">-</span></p>
+                    <p><strong>E-mail:</strong> <span id="review-email">-</span></p>
+                </div>
+                <div class="review-card">
+                    <h3><span class="material-icons-round">work</span> Serviço</h3>
+                    <p><strong>Tipo:</strong> <span id="review-tipo">-</span></p>
+                    <p><strong>CNH:</strong> <span id="review-cnh">-</span></p>
+                </div>
+                <div class="review-card">
+                    <h3><span class="material-icons-round">local_shipping</span> Veículo</h3>
+                    <p><strong>Tipo:</strong> <span id="review-veiculo">-</span></p>
+                    <p><strong>Placa/Frota:</strong> <span id="review-placa">-</span> / <span id="review-frota">-</span>
+                    </p>
+                </div>
+                <div class="review-card">
+                    <h3><span class="material-icons-round">map</span> Viagem</h3>
+                    <p><strong>Rota:</strong> <span id="review-origem">-</span> ➔ <span id="review-destino">-</span></p>
+                    <p><strong>Data:</strong> <span id="review-data">-</span> às <span id="review-hora">-</span></p>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary prev-btn">
+                        <span class="material-icons-round">arrow_back</span> Voltar
+                    </button>
+                    <button type="submit" class="btn btn-success">
+                        Enviar Solicitação <span class="material-icons-round">send</span>
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
